@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>🌹 Chúc Mừng 8/3 — Lớp 10A4 ✦ ULTRA DIAMOND v4</title>
+  <meta name="description" content="Trang chúc mừng 8/3 đẳng cấp nhất · Diamond Edition · Lớp 10A4"/>
+  <meta name="theme-color" content="#02010a"/>
+  <meta property="og:title" content="💎 Chúc Mừng 8/3 · Diamond Edition · Lớp 10A4"/>
+  <meta property="og:description" content="Trải nghiệm lời chúc đẳng cấp nhất · Hiệu ứng 3D · Mini games · Live reactions"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,500&family=Cinzel:wght@400;500;700&family=Jost:wght@200;300;400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/v3-main.css"/>
+</head>
+<body>
+
+<!-- ░░ AMBIENT LAYERS ░░ -->
+<canvas id="galaxy-canvas"></canvas>
+<canvas id="confetti-canvas"></canvas>
+<canvas id="fireworks-canvas"></canvas>
+<div id="noise-overlay"></div>
+<div id="vignette"></div>
+
+<!-- ░░ CURSOR ░░ -->
+<!-- ░░ TOP RIBBON ░░ -->
+<div class="diamond-ribbon">
+  <div class="ribbon-marquee">
+    <span>💎 ULTRA DIAMOND v4 💎 &nbsp;&nbsp; 🌹 Chúc Mừng 8/3 · Lớp 10A4 🌹 &nbsp;&nbsp; ✦ Những Lời Chúc Từ Trái Tim ✦ &nbsp;&nbsp; 👑 Ngày Quốc Tế Phụ Nữ 2026 👑 &nbsp;&nbsp; 💎 ULTRA DIAMOND v4 💎 &nbsp;&nbsp; 🌹 Chúc Mừng 8/3 · Lớp 10A4 🌹 &nbsp;&nbsp; ✦ Những Lời Chúc Từ Trái Tim ✦ &nbsp;&nbsp; 👑 Ngày Quốc Tế Phụ Nữ 2026 👑 &nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<!-- ░░ HUD OVERLAYS ░░ -->
+<div class="hud-top-left">
+  <div class="live-pill" id="live-pill">
+    <span class="live-pulse"></span>
+    <span id="live-count">0</span> LIVE
+  </div>
+  <div class="version-pill">ULTRA v4</div>
+</div>
+
+<div class="hud-top-right">
+  <button class="hud-btn" id="theme-toggle" onclick="toggleTheme()" title="Đổi giao diện">🌙</button>
+  <button class="hud-btn" id="sound-btn" onclick="toggleMusic()" title="Nhạc">🎵</button>
+  <button class="hud-btn" onclick="openPanel('panel-leaderboard')" title="Bảng xếp hạng">🏆</button>
+  <button class="hud-btn" onclick="openPanel('panel-gallery')" title="Thư viện">📸</button>
+  <button class="hud-btn" onclick="openPanel('panel-messages')" title="Hộp thư">💌</button>
+</div>
+
+<!-- ░░ MUSIC PLAYER ░░ -->
+<div class="music-dock" id="music-dock">
+  <div class="music-vinyl" id="music-vinyl">
+    <div class="vinyl-label">8/3</div>
+  </div>
+  <div class="music-info">
+    <div class="music-track-name" id="music-track-name">Nhạc 8/3 🌹</div>
+    <div class="music-waveform">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="music-controls">
+    <button class="mc-btn" onclick="prevSong()">⏮</button>
+    <button class="mc-btn mc-play" id="mc-play" onclick="toggleMusic()">▶</button>
+    <button class="mc-btn" onclick="nextSong()">⏭</button>
+  </div>
+  <input type="range" class="music-progress" id="music-vol" min="0" max="100" value="30" oninput="setVolume(this.value)"/>
+</div>
+
+<audio id="bg-music-0" loop><source src="https://cdn.pixabay.com/audio/2024/01/09/audio_8b2dd4e862.mp3" type="audio/mpeg"/></audio>
+<audio id="bg-music-1" loop><source src="https://cdn.pixabay.com/audio/2022/10/16/audio_12b0c7443c.mp3" type="audio/mpeg"/></audio>
+<audio id="bg-music-2" loop><source src="https://cdn.pixabay.com/audio/2024/02/28/audio_5b4ad4a4b8.mp3" type="audio/mpeg"/></audio>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<!-- PAGE 0: CINEMATIC ENTRY                   -->
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div id="page-entry" class="v3-page active">
+  <div class="entry-cosmos">
+
+    <!-- Floating orbs -->
+    <div class="cosmos-orb co-1"></div>
+    <div class="cosmos-orb co-2"></div>
+    <div class="cosmos-orb co-3"></div>
+    <div class="cosmos-orb co-4"></div>
+    <div class="cosmos-orb co-5"></div>
+
+    <!-- Hero text -->
+    <div class="entry-header" id="entry-header">
+      <div class="entry-date-badge">✦ 8 THÁNG 3 · 2026 ✦</div>
+      <div class="entry-numeral">
+        <span class="en-8">8</span>
+        <div class="en-sep">
+          <div class="en-sep-line"></div>
+          <div class="en-sep-rose">🌹</div>
+          <div class="en-sep-line"></div>
+        </div>
+        <span class="en-3">3</span>
+      </div>
+      <div class="entry-title-script">Ngày Quốc Tế Phụ Nữ</div>
+      <div class="entry-subtitle">
+        <span id="typewriter-text"></span><span class="tw-cursor">|</span>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="v3-countdown" id="v3-countdown">
+      <div class="cd-label">⏳ Đếm ngược đến 8/3</div>
+      <div class="cd-grid" id="cd-grid"></div>
+    </div>
+
+
+    <!-- Love Meter -->
+    <div class="love-meter-wrap">
+      <div class="love-meter-title">💕 Tình Yêu Thương Lớp 10A4 · 87%</div>
+      <div class="love-meter-bar"><div class="love-meter-fill"></div></div>
+      <div class="love-meter-labels"><span>0%</span><span>50%</span><span>💯 100%</span></div>
+    </div>
+    <!-- Input card -->
+    <div class="glass-card entry-card" id="entry-card">
+      <div class="gc-shine"></div>
+      <div class="gc-header">
+        <div class="gc-icon-ring"><span>🌹</span></div>
+        <div>
+          <div class="gc-title">Nhận Lời Chúc Của Bạn</div>
+          <div class="gc-sub">Từ các bạn nam · Lớp 10A4 💕</div>
+        </div>
+      </div>
+
+      <label class="v3-label">✨ Nhập tên của bạn</label>
+      <div class="v3-input-wrap">
+        <input type="text" id="name-input" class="v3-input" placeholder="Tên bạn là gì?" maxlength="50" autocomplete="off"/>
+        <div class="v3-input-border"></div>
+        <span class="v3-input-icon">🌸</span>
+      </div>
+      <div class="v3-err" id="entry-err"></div>
+
+      <button class="v3-btn-primary" id="btn-enter" onclick="handleEnter()">
+        <div class="vbp-bg"></div>
+        <span class="vbp-text">Mở Hộp Quà 8/3 &nbsp;💎</span>
+        <div class="vbp-sparkles" id="btn-sparkles"></div>
+      </button>
+
+
+      <!-- Theme switcher -->
+      <div style="margin-top:14px;text-align:center">
+        <div style="font-size:.62rem;letter-spacing:.12em;color:var(--text-dim);text-transform:uppercase;margin-bottom:7px">✦ Chọn giao diện màu sắc</div>
+        <div class="theme-switcher">
+          <div class="theme-dot td-default active" onclick="setColorTheme('default',this)" title="Diamond">💎</div>
+          <div class="theme-dot td-ocean" onclick="setColorTheme('ocean',this)" title="Ocean">🌊</div>
+          <div class="theme-dot td-forest" onclick="setColorTheme('forest',this)" title="Forest">🌿</div>
+          <div class="theme-dot td-sakura" onclick="setColorTheme('sakura',this)" title="Sakura">🌸</div>
+        </div>
+      </div>
+      <!-- 3D Gift box preview -->
+      <div class="giftbox-preview" id="giftbox-preview">
+        <div class="gbox">
+          <div class="gbox-lid">
+            <div class="gbox-bow">🎀</div>
+          </div>
+          <div class="gbox-body"></div>
+        </div>
+        <div class="gbox-glow"></div>
+        <div class="gbox-hint">Bên trong có gì? 👀</div>
+      </div>
+
+      <!-- Quick games -->
+      <div class="qg-section">
+        <div class="qg-title">🎮 Chơi Ngay Không Cần Đăng Nhập</div>
+        <div class="qg-grid">
+          <button class="qg-btn" onclick="openGame('game-scratch')"><span>🎰</span>Cào Thưởng</button>
+          <button class="qg-btn" onclick="openGame('game-spin')"><span>🎡</span>Vòng Quay</button>
+          <button class="qg-btn" onclick="openGame('game-memory')"><span>🃏</span>Lật Bài</button>
+          <button class="qg-btn" onclick="openGame('game-quiz')"><span>🧠</span>Đố Vui</button>
+          <button class="qg-btn" onclick="openGame('game-piano')"><span>🎹</span>Đàn Piano</button>
+          <button class="qg-btn" onclick="openGame('game-draw')"><span>🎨</span>Vẽ Tặng Hoa</button>
+          <button class="qg-btn" onclick="openGame('game-typing')"><span>⌨️</span>Typing Love</button>
+          <button class="qg-btn" onclick="openGame('game-flower')"><span>🌸</span>Hoa May Mắn</button>
+          <button class="qg-btn" onclick="openGame('game-snake')"><span>🐍</span>Snake Love</button>
+          <button class="qg-btn" onclick="openGame('game-bubble')"><span>🫧</span>Bong Bóng</button>
+        </div>
+      </div>
+
+      <div class="ornament-divider"><span></span><em>✦</em><span></span></div>
+    </div>
+
+    <!-- Live stats bar -->
+    <div class="v3-stats">
+      <div class="vs-item"><div class="vs-icon">💌</div><div class="vs-val" id="stat-wishes">—</div><div class="vs-lbl">Lời chúc</div></div>
+      <div class="vs-sep">◆</div>
+      <div class="vs-item"><div class="vs-icon">👁</div><div class="vs-val" id="stat-visits">—</div><div class="vs-lbl">Lượt xem</div></div>
+      <div class="vs-sep">◆</div>
+      <div class="vs-item"><div class="vs-icon">❤️</div><div class="vs-val" id="stat-likes">—</div><div class="vs-lbl">Yêu thích</div></div>
+      <div class="vs-sep">◆</div>
+      <div class="vs-item"><div class="vs-icon">🏆</div><div class="vs-val" id="stat-games">—</div><div class="vs-lbl">Trận chơi</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<!-- PAGE 1: WISH REVEAL                       -->
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div id="page-wish" class="v3-page">
+  <button class="v3-back-btn" onclick="goPage('page-entry')">
+    <span>←</span> Quay lại
+  </button>
+
+  <!-- Parallax hero -->
+  <div class="wish-hero-v3" id="wish-hero">
+    <div class="wh-particles" id="wh-particles"></div>
+    <div class="wh-crown">👑</div>
+    <div class="wh-greeting">Kính gửi đến</div>
+    <div class="wh-name" id="wish-name-display">Bạn</div>
+    <div class="wh-badge" id="wh-badge">💎 Diamond Member</div>
+    <div class="wh-tagline">Lớp 10A4 gửi tặng bạn những lời chúc đẹp nhất 🌹</div>
+  </div>
+
+  <!-- 3D Envelope → open animation -->
+  <div class="v3-envelope-scene" id="envelope-scene">
+    <div class="v3-env" id="v3-env">
+      <div class="v3-env-back"></div>
+      <div class="v3-env-front">
+        <div class="v3-env-seal">💌<br><small>8/3</small></div>
+      </div>
+      <div class="v3-env-flap" id="v3-env-flap"></div>
+    </div>
+    <div class="v3-env-shadow"></div>
+    <button class="v3-btn-primary env-open-btn" onclick="openEnvelope()">
+      <div class="vbp-bg"></div>
+      <span class="vbp-text">✦ Mở thư ngay ✦</span>
+    </button>
+    <p class="env-whisper">Nhấn để nhận điều bất ngờ dành riêng cho bạn 💕</p>
+  </div>
+
+  <!-- Wish content (hidden until envelope opens) -->
+  <div class="wish-content-v3" id="wish-content" style="display:none">
+
+    <!-- Personal messages -->
+    <div class="v3-section" id="personal-section" style="display:none">
+      <div class="v3-section-title"><span>💌</span> Tin Nhắn Riêng Dành Cho Bạn</div>
+      <div id="personal-msgs"></div>
+    </div>
+
+    <!-- Wishes with filter & scroll -->
+    <div class="v3-section">
+      <div class="v3-section-title"><span>✦</span> Lời Chúc Từ Trái Tim</div>
+      <div class="v3-filter-bar" id="v3-filter-bar">
+        <button class="v3-filter active" data-cat="all" onclick="filterWishes('all',this)">Tất cả</button>
+        <button class="v3-filter" data-cat="special" onclick="filterWishes('special',this)">⭐ Đặc biệt</button>
+        <button class="v3-filter" data-cat="vip" onclick="filterWishes('vip',this)">💎 VIP</button>
+        <button class="v3-filter" data-cat="secret" onclick="filterWishes('secret',this)">🔮 Bí mật</button>
+      </div>
+      <div class="v3-wishes-grid" id="v3-wishes-grid"></div>
+    </div>
+
+
+    <!-- Mood Board -->
+    <div class="v3-section">
+      <div class="v3-section-title"><span>🌈</span> Tâm Trạng Hôm Nay</div>
+      <div class="mood-board" id="mood-board">
+        <div class="mood-card" onclick="selectMood('happy',this)"><div class="mood-emoji">😊</div><div class="mood-lbl">Vui vẻ</div></div>
+        <div class="mood-card" onclick="selectMood('love',this)"><div class="mood-emoji">🥰</div><div class="mood-lbl">Yêu thương</div></div>
+        <div class="mood-card" onclick="selectMood('excited',this)"><div class="mood-emoji">🤩</div><div class="mood-lbl">Phấn khích</div></div>
+        <div class="mood-card" onclick="selectMood('grateful',this)"><div class="mood-emoji">🙏</div><div class="mood-lbl">Biết ơn</div></div>
+        <div class="mood-card" onclick="selectMood('blessed',this)"><div class="mood-emoji">✨</div><div class="mood-lbl">May mắn</div></div>
+        <div class="mood-card" onclick="selectMood('queen',this)"><div class="mood-emoji">👑</div><div class="mood-lbl">Nữ hoàng</div></div>
+      </div>
+      <div class="mood-result" id="mood-result"></div>
+    </div>
+    <!-- Fortune wheel mini -->
+    <div class="v3-section">
+      <div class="v3-section-title"><span>🔮</span> Vận May Hôm Nay</div>
+      <div class="fortune-v3" id="fortune-v3">
+        <div class="fv3-loading">✨ Đang xem vận mệnh...</div>
+      </div>
+      <button class="v3-btn-secondary" onclick="drawFortune()">🎴 Xem lại vận may</button>
+    </div>
+
+    <!-- Reaction hub -->
+    <div class="v3-section reaction-hub">
+      <div class="v3-section-title"><span>💝</span> Gửi Cảm Xúc</div>
+      <div class="rh-emojis">
+        <button class="rh-btn" onclick="sendReaction('🥰')"><span>🥰</span><small>Ngầu</small></button>
+        <button class="rh-btn" onclick="sendReaction('😍')"><span>😍</span><small>Mê</small></button>
+        <button class="rh-btn" onclick="sendReaction('💕')"><span>💕</span><small>Yêu</small></button>
+        <button class="rh-btn" onclick="sendReaction('🌹')"><span>🌹</span><small>Hoa</small></button>
+        <button class="rh-btn" onclick="sendReaction('✨')"><span>✨</span><small>Lung linh</small></button>
+        <button class="rh-btn" onclick="sendReaction('👑')"><span>👑</span><small>Nữ hoàng</small></button>
+        <button class="rh-btn" onclick="sendReaction('🦋')"><span>🦋</span><small>Bướm xinh</small></button>
+        <button class="rh-btn" onclick="sendReaction('🎉')"><span>🎉</span><small>Tiệc</small></button>
+        <button class="rh-btn" onclick="sendReaction('🌸')"><span>🌸</span><small>Hoa đào</small></button>
+        <button class="rh-btn" onclick="sendReaction('💖')"><span>💖</span><small>Tim hồng</small></button>
+      </div>
+      <div class="rh-live-feed" id="rh-live-feed"></div>
+      <div class="rh-total" id="rh-total"></div>
+    </div>
+
+
+    <!-- Wish Composer -->
+    <div class="v3-section">
+      <div class="v3-section-title"><span>✍️</span> Viết Lời Chúc Của Bạn</div>
+      <div class="wish-composer-box">
+        <div class="wc-row2">
+          <div><label class="v3-label">Tên bạn</label><input type="text" class="v3-input wc-small-input" id="wc-author" placeholder="Người gửi..." maxlength="40"/></div>
+          <div><label class="v3-label">Gửi đến</label><input type="text" class="v3-input wc-small-input" id="wc-to" placeholder="Người nhận..." maxlength="40"/></div>
+        </div>
+        <label class="v3-label" style="margin-top:10px">Lời chúc ❤️</label>
+        <textarea class="wc-textarea" id="wc-content" placeholder="Viết lời chúc từ trái tim...🌹" maxlength="300"></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="v3-btn-secondary" onclick="sendUserWish()" style="flex:1">💌 Gửi Lời Chúc</button>
+          <button class="v3-btn-secondary" onclick="randomWishTemplate()" style="padding:10px">🎲</button>
+        </div>
+        <div class="wc-sent-msg" id="wc-sent-msg" style="display:none">✅ Lời chúc đã được gửi! 🌹</div>
+      </div>
+    </div>
+    <!-- Share card with canvas preview -->
+    <div class="v3-section">
+      <div class="v3-section-title"><span>🔗</span> Chia Sẻ Yêu Thương</div>
+      <div class="share-preview-wrap">
+        <canvas id="card-preview-canvas" width="400" height="250"></canvas>
+      </div>
+      <div class="v3-share-btns">
+        <button class="v3-share-btn s-copy" onclick="copyLink()">📋 Copy Link</button>
+        <button class="v3-share-btn s-fb" onclick="shareFb()">📘 Facebook</button>
+        <button class="v3-share-btn s-zalo" onclick="shareZalo()">🟦 Zalo</button>
+        <button class="v3-share-btn s-tw" onclick="shareTwitter()">🐦 Twitter</button>
+        <button class="v3-share-btn s-save" onclick="downloadCard()">💾 Lưu Thiệp</button>
+      </div>
+    </div>
+
+    <!-- Games in wish page -->
+    <div class="v3-section">
+      <div class="v3-section-title"><span>🎮</span> Mini Games · Chơi Ngay!</div>
+      <div class="v3-games-showcase">
+        <div class="vgs-card" onclick="openGame('game-scratch')">
+          <div class="vgs-icon">🎰</div>
+          <div class="vgs-name">Cào Thưởng</div>
+          <div class="vgs-desc">Cào lớp bạc tìm quà bí mật</div>
+          <div class="vgs-badge">Mọi người</div>
+        </div>
+        <div class="vgs-card" onclick="openGame('game-spin')">
+          <div class="vgs-icon">🎡</div>
+          <div class="vgs-name">Vòng Quay</div>
+          <div class="vgs-desc">Quay để biết vận mệnh hôm nay</div>
+          <div class="vgs-badge">Phổ biến</div>
+        </div>
+        <div class="vgs-card" onclick="openGame('game-memory')">
+          <div class="vgs-icon">🃏</div>
+          <div class="vgs-name">Lật Bài</div>
+          <div class="vgs-desc">Tìm cặp bài nhanh nhất lớp</div>
+          <div class="vgs-badge">Trí tuệ</div>
+        </div>
+        <div class="vgs-card" onclick="openGame('game-quiz')">
+          <div class="vgs-icon">🧠</div>
+          <div class="vgs-name">Đố Vui 8/3</div>
+          <div class="vgs-desc">Trả lời đúng nhận điểm thưởng</div>
+          <div class="vgs-badge">Hot 🔥</div>
+        </div>
+        <div class="vgs-card" onclick="openGame('game-piano')">
+          <div class="vgs-icon">🎹</div>
+          <div class="vgs-name">Piano Tình Yêu</div>
+          <div class="vgs-desc">Chơi nhạc 8/3 tặng bạn bè</div>
+          <div class="vgs-badge">Mới ✨</div>
+        </div>
+        <div class="vgs-card" onclick="openGame('game-draw')">
+          <div class="vgs-icon">🎨</div>
+          <div class="vgs-name">Vẽ Tặng Hoa</div>
+          <div class="vgs-desc">Tự tay vẽ bó hoa 8/3</div>
+          <div class="vgs-badge">Sáng tạo</div>
+        </div>
+        <div class="vgs-card" onclick="openGame('game-typing')">
+          <div class="vgs-icon">⌨️</div>
+          <div class="vgs-name">Typing Love</div>
+          <div class="vgs-desc">Gõ nhanh bài thơ tình yêu</div>
+          <div class="vgs-badge">Tốc độ</div>
+        </div>
+        <div class="vgs-card" onclick="openGame('game-flower')">
+          <div class="vgs-icon">🌸</div>
+          <div class="vgs-name">Hoa May Mắn</div>
+          <div class="vgs-desc">Nhổ cánh hoa xem vận mệnh</div>
+          <div class="vgs-badge">Vui</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /wish-content-v3 -->
+</div><!-- /page-wish -->
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<!-- SLIDING PANELS                            -->
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+
+<!-- Leaderboard Panel -->
+<div class="slide-panel" id="panel-leaderboard">
+  <div class="sp-header">
+    <div class="sp-title">🏆 Bảng Xếp Hạng</div>
+    <button class="sp-close" onclick="closePanel('panel-leaderboard')">✕</button>
+  </div>
+  <div class="sp-tabs">
+    <button class="sp-tab active" onclick="switchLbTab('overall',this)">Tổng hợp</button>
+    <button class="sp-tab" onclick="switchLbTab('quiz',this)">🧠 Quiz</button>
+    <button class="sp-tab" onclick="switchLbTab('memory',this)">🃏 Memory</button>
+    <button class="sp-tab" onclick="switchLbTab('typing',this)">⌨️ Typing</button>
+    <button class="sp-tab" onclick="switchLbTab('snake',this)">🐍 Snake</button>
+  </div>
+  <div class="lb-v3" id="lb-v3-list"><div class="lb-loading">Đang tải...</div></div>
+</div>
+
+<!-- Gallery Panel -->
+<div class="slide-panel" id="panel-gallery">
+  <div class="sp-header">
+    <div class="sp-title">📸 Kỷ Niệm Lớp 10A4</div>
+    <button class="sp-close" onclick="closePanel('panel-gallery')">✕</button>
+  </div>
+  <div class="gallery-v3" id="gallery-v3">
+    <div class="gv3-grid">
+      <div class="gv3-cell gv3-span2"><div class="gv3-inner">🌹<br><small>Lớp 10A4 · 2026</small></div><div class="gv3-label">Lớp chúng mình</div></div>
+      <div class="gv3-cell"><div class="gv3-inner">💐<br><small>8/3</small></div><div class="gv3-label">Ngày đặc biệt</div></div>
+      <div class="gv3-cell"><div class="gv3-inner">⭐<br><small>VIP</small></div><div class="gv3-label">Tinh tú</div></div>
+      <div class="gv3-cell"><div class="gv3-inner">💎<br><small>Diamond</small></div><div class="gv3-label">Đẳng cấp</div></div>
+      <div class="gv3-cell"><div class="gv3-inner">🎓<br><small>2026</small></div><div class="gv3-label">Năm học</div></div>
+      <div class="gv3-cell gv3-span2"><div class="gv3-inner">🏆<br><small>10A4 Best</small></div><div class="gv3-label">Lớp xuất sắc nhất</div></div>
+      <div class="gv3-cell"><div class="gv3-inner">🌸<br><small>Spring</small></div><div class="gv3-label">Mùa xuân</div></div>
+      <div class="gv3-cell"><div class="gv3-inner">🦋<br><small>Free</small></div><div class="gv3-label">Bay cao</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Panel backdrop -->
+<div class="panel-backdrop" id="panel-backdrop" onclick="closeAllPanels()"></div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<!-- GAME MODALS                               -->
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+
+<!-- Scratch -->
+<div id="game-scratch" class="v3-modal-overlay" onclick="closeModal(event,this)">
+  <div class="v3-modal" onclick="event.stopPropagation()">
+    <button class="v3-modal-close" onclick="closeModalById('game-scratch')">✕</button>
+    <div class="vm-icon">🎰</div>
+    <div class="vm-title">Cào Thưởng May Mắn</div>
+    <div class="vm-sub">Cào lớp bạc để nhận lời chúc bí mật!</div>
+    <canvas id="scratch-canvas" width="320" height="180"></canvas>
+    <div class="scratch-reveal" id="scratch-reveal"></div>
+    <button class="v3-btn-secondary" onclick="resetScratch()">🔄 Cào lại</button>
+  </div>
+</div>
+
+<!-- Spin -->
+<div id="game-spin" class="v3-modal-overlay" onclick="closeModal(event,this)">
+  <div class="v3-modal" onclick="event.stopPropagation()">
+    <button class="v3-modal-close" onclick="closeModalById('game-spin')">✕</button>
+    <div class="vm-icon">🎡</div>
+    <div class="vm-title">Vòng Quay Vận Mệnh</div>
+    <div class="vm-sub">Quay để biết điều tuyệt vời hôm nay!</div>
+    <div class="spin-wrap">
+      <div class="spin-pointer-wrap"><div class="spin-pointer">▼</div></div>
+      <canvas id="spin-canvas" width="280" height="280"></canvas>
+    </div>
+    <button class="v3-btn-secondary" id="btn-spin" onclick="spinWheel()">🎯 QUAY NGAY!</button>
+    <div class="spin-result" id="spin-result"></div>
+  </div>
+</div>
+
+<!-- Flower -->
+<div id="game-flower" class="v3-modal-overlay" onclick="closeModal(event,this)">
+  <div class="v3-modal" onclick="event.stopPropagation()">
+    <button class="v3-modal-close" onclick="closeModalById('game-flower')">✕</button>
+    <div class="vm-icon">🌸</div>
+    <div class="vm-title">Hoa May Mắn</div>
+    <div class="vm-sub">Nhổ cánh hoa để xem vận mệnh!</div>
+    <div class="flower-wrap" id="flower-wrap"><div class="flower-center" id="flower-center">💛</div></div>
+    <div class="flower-result" id="flower-result">Hãy nhổ một cánh hoa...</div>
+    <button class="v3-btn-secondary" onclick="resetFlower()">🌸 Hoa mới</button>
+  </div>
+</div>
+
+<!-- Quiz -->
+<div id="game-quiz" class="v3-modal-overlay" onclick="closeModal(event,this)">
+  <div class="v3-modal" onclick="event.stopPropagation()">
+    <button class="v3-modal-close" onclick="closeModalById('game-quiz')">✕</button>
+    <div class="vm-icon">🧠</div>
+    <div class="vm-title">Đố Vui 8/3</div>
+    <div class="vm-sub">Trả lời đúng để nhận điểm thưởng!</div>
+    <div class="quiz-meta-row">
+      <span>Điểm: <strong id="quiz-score">0</strong>/<strong id="quiz-total">0</strong></span>
+      <span class="quiz-timer" id="quiz-timer"></span>
+    </div>
+    <div class="v3-progress"><div class="v3-progress-fill" id="quiz-progress-bar"></div></div>
+    <div class="quiz-question" id="quiz-question">Nhấn Bắt đầu để chơi!</div>
+    <div class="quiz-choices" id="quiz-choices"></div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <button class="v3-btn-secondary" onclick="startQuiz()">🎮 Bắt đầu!</button>
+  </div>
+</div>
+
+<!-- Memory -->
+<div id="game-memory" class="v3-modal-overlay" onclick="closeModal(event,this)">
+  <div class="v3-modal v3-modal-wide" onclick="event.stopPropagation()">
+    <button class="v3-modal-close" onclick="closeModalById('game-memory')">✕</button>
+    <div class="vm-icon">🃏</div>
+    <div class="vm-title">Lật Bài Trí Nhớ</div>
+    <div class="quiz-meta-row">
+      <span>Lượt: <strong id="memory-moves">0</strong></span>
+      <span>Cặp: <strong id="memory-pairs">0</strong>/8</span>
+      <span>⏱ <strong id="memory-timer">0</strong>s</span>
+    </div>
+    <div class="memory-grid" id="memory-grid"></div>
+    <div class="memory-result" id="memory-result"></div>
+    <button class="v3-btn-secondary" onclick="startMemory()">🔄 Chơi lại</button>
+  </div>
+</div>
+
+<!-- Typing -->
+<div id="game-typing" class="v3-modal-overlay" onclick="closeModal(event,this)">
+  <div class="v3-modal" onclick="event.stopPropagation()">
+    <button class="v3-modal-close" onclick="closeModalById('game-typing')">✕</button>
+    <div class="vm-icon">⌨️</div>
+    <div class="vm-title">Typing Love 8/3</div>
+    <div class="quiz-meta-row">
+      <span>Điểm: <strong id="typing-score">0</strong></span>
+      <span>⏱ <strong id="typing-timer">30</strong>s</span>
+      <span>WPM: <strong id="typing-wpm">0</strong></span>
+    </div>
+    <div class="typing-target" id="typing-target">Nhấn Bắt đầu!</div>
+    <input type="text" class="v3-input" id="typing-input" placeholder="Gõ vào đây..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="margin:0 0 10px"/>
+    <div class="typing-feedback" id="typing-feedback"></div>
+    <button class="v3-btn-secondary" onclick="startTyping()">🚀 Bắt đầu!</button>
+  </div>
+</div>
+
+<!-- PIANO GAME (NEW!) -->
+<div id="game-piano" class="v3-modal-overlay" onclick="closeModal(event,this)">
+  <div class="v3-modal v3-modal-wide" onclick="event.stopPropagation()">
+    <button class="v3-modal-close" onclick="closeModalById('game-piano')">✕</button>
+    <div class="vm-icon">🎹</div>
+    <div class="vm-title">Piano Tình Yêu</div>
+    <div class="vm-sub">Chơi nhạc 8/3 — nhấn phím hoặc click!</div>
+    <div class="piano-shortcuts">Phím: A S D F G H J K = Đô Rê Mi Fa Sol La Si Đô</div>
+    <div class="piano-song-btns">
+      <button class="piano-song-btn" onclick="playSongSequence('twinkle')">🌟 Twinkle</button>
+      <button class="piano-song-btn" onclick="playSongSequence('birthday')">🎂 Happy Birthday</button>
+      <button class="piano-song-btn" onclick="playSongSequence('83melody')">🌹 Giai điệu 8/3</button>
+    </div>
+    <div class="piano-keyboard" id="piano-keyboard"></div>
+    <div class="piano-note-display" id="piano-note-display">🎵</div>
+  </div>
+</div>
+
+<!-- DRAW FLOWER GAME (NEW!) -->
+<div id="game-draw" class="v3-modal-overlay" onclick="closeModal(event,this)">
+  <div class="v3-modal v3-modal-wide" onclick="event.stopPropagation()">
+    <button class="v3-modal-close" onclick="closeModalById('game-draw')">✕</button>
+    <div class="vm-icon">🎨</div>
+    <div class="vm-title">Vẽ Tặng Hoa 8/3</div>
+    <div class="vm-sub">Tự tay vẽ bó hoa tặng người bạn yêu quý!</div>
+    <div class="draw-toolbar" id="draw-toolbar">
+      <div class="draw-colors">
+        <button class="draw-color active" style="background:#cc2d56" data-color="#cc2d56" onclick="setDrawColor(this)"></button>
+        <button class="draw-color" style="background:#c8a84b" data-color="#c8a84b" onclick="setDrawColor(this)"></button>
+        <button class="draw-color" style="background:#10b981" data-color="#10b981" onclick="setDrawColor(this)"></button>
+        <button class="draw-color" style="background:#7e2fb5" data-color="#7e2fb5" onclick="setDrawColor(this)"></button>
+        <button class="draw-color" style="background:#e8607e" data-color="#e8607e" onclick="setDrawColor(this)"></button>
+        <button class="draw-color" style="background:#fff3cc" data-color="#fff3cc" onclick="setDrawColor(this)"></button>
+      </div>
+      <input type="range" id="brush-size" min="2" max="24" value="6" class="brush-size-slider" oninput="setBrushSize(this.value)"/>
+      <button class="draw-tool-btn" onclick="clearDrawCanvas()">🗑 Xóa</button>
+      <button class="draw-tool-btn" onclick="downloadDrawing()">💾 Lưu</button>
+    </div>
+    <canvas id="draw-canvas" width="340" height="260"></canvas>
+    <div class="draw-hint">🌹 Vẽ thật đẹp để tặng người bạn thương nhé!</div>
+  </div>
+</div>
+
+
+<!-- SNAKE GAME -->
+<div id="game-snake" class="v3-modal-overlay" onclick="closeModal(event,this)">
+  <div class="v3-modal" onclick="event.stopPropagation()">
+    <button class="v3-modal-close" onclick="closeModalById('game-snake')">✕</button>
+    <div class="vm-icon">🐍</div>
+    <div class="vm-title">Snake Love 8/3</div>
+    <div class="vm-sub">Ăn tim hồng 💕 — tránh tường & bản thân!</div>
+    <div class="snake-info-row">
+      <span>Điểm: <strong id="snake-score">0</strong></span>
+      <span>Best: <strong id="snake-best">0</strong></span>
+      <span id="snake-status">Nhấn Start!</span>
+    </div>
+    <canvas id="snake-canvas" width="280" height="280"></canvas>
+    <div class="snake-dpad">
+      <div></div><button class="dpad-btn" ontouchstart="snakeDir(0,-1);event.preventDefault()" onclick="snakeDir(0,-1)">▲</button><div></div>
+      <button class="dpad-btn" ontouchstart="snakeDir(-1,0);event.preventDefault()" onclick="snakeDir(-1,0)">◄</button>
+      <button class="dpad-btn" onclick="snakePause()">⏸</button>
+      <button class="dpad-btn" ontouchstart="snakeDir(1,0);event.preventDefault()" onclick="snakeDir(1,0)">►</button>
+      <div></div><button class="dpad-btn" ontouchstart="snakeDir(0,1);event.preventDefault()" onclick="snakeDir(0,1)">▼</button><div></div>
+    </div>
+    <button class="v3-btn-secondary" onclick="startSnake()" style="display:block;margin:0 auto">🐍 Bắt đầu!</button>
+  </div>
+</div>
+
+<!-- BUBBLE POP GAME -->
+<div id="game-bubble" class="v3-modal-overlay" onclick="closeModal(event,this)">
+  <div class="v3-modal" onclick="event.stopPropagation()">
+    <button class="v3-modal-close" onclick="closeModalById('game-bubble')">✕</button>
+    <div class="vm-icon">🫧</div>
+    <div class="vm-title">Bong Bóng Tình Yêu</div>
+    <div class="vm-sub">Chạm vào bong bóng trước khi bay mất!</div>
+    <div class="quiz-meta-row">
+      <span>Điểm: <strong id="bubble-score">0</strong></span>
+      <span>⏱ <strong id="bubble-timer">30</strong>s</span>
+      <span>Combo: <strong id="bubble-combo">×1</strong></span>
+    </div>
+    <div class="bubble-arena" id="bubble-arena"></div>
+    <button class="v3-btn-secondary" onclick="startBubble()" style="display:block;margin:8px auto">🫧 Bắt đầu!</button>
+  </div>
+</div>
+
+<!-- MESSAGES PANEL -->
+<div class="slide-panel" id="panel-messages">
+  <div class="sp-header">
+    <div class="sp-title">💌 Hộp Thư Yêu Thương</div>
+    <button class="sp-close" onclick="closePanel('panel-messages')">✕</button>
+  </div>
+  <div style="padding:16px">
+    <div style="margin-bottom:14px">
+      <label class="v3-label">Gửi thư cho bạn trong lớp</label>
+      <input type="text" class="v3-input" id="msg-to" placeholder="Tên người nhận..." style="padding:10px 14px;margin-bottom:8px"/>
+      <input type="text" class="v3-input" id="msg-from" placeholder="Tên bạn..." style="padding:10px 14px;margin-bottom:8px"/>
+      <textarea style="width:100%;background:rgba(5,2,14,.6);border:1px solid rgba(200,168,75,.2);border-radius:16px;color:var(--text);font-family:Jost,sans-serif;font-size:.88rem;padding:12px;outline:none;resize:vertical;min-height:80px;margin-bottom:8px" id="msg-body" placeholder="Nội dung thư...💕"></textarea>
+      <button class="v3-btn-secondary" style="width:100%" onclick="sendMsgPanel()">💌 Gửi Thư</button>
+      <div id="msg-sent" style="display:none;color:#10b981;font-size:.82rem;text-align:center;margin-top:8px">✅ Thư đã được gửi! 💌</div>
+    </div>
+    <div id="msg-inbox"></div>
+  </div>
+</div>
+
+<!-- COUNTDOWN GATE -->
+<div id="countdown-gate" class="gate-overlay" style="display:none">
+  <div class="gate-box-v3">
+    <div class="gbv3-icon">🌹</div>
+    <div class="gbv3-title">8 tháng 3 sắp đến rồi!</div>
+    <div class="gbv3-sub">Các bạn nam 10A4 đang chuẩn bị điều bất ngờ dành cho các bạn 💝</div>
+    <div class="gbv3-countdown" id="gate-countdown-boxes"></div>
+    <div class="gate-closed-msg" id="gate-closed-msg" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ░░ TOAST & FLOATS ░░ -->
+<div class="v3-toast" id="toast">
+  <span id="toast-icon">✨</span>
+  <span id="toast-text">…</span>
+</div>
+<div id="float-reactions" class="float-reactions"></div>
+
+<!-- ░░ SCRIPTS ░░ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/v3-app.js"></script>
+<script src="js/v3-games.js"></script>
+<script src="js/countdown-gate.js"></script>
+</body>
+</html>
